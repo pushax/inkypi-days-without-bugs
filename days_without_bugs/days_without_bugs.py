@@ -303,6 +303,14 @@ class DaysWithoutBugs(BasePlugin):
             start_date = datetime.strptime(settings.get("startDate") or "", "%Y-%m-%d").date()
         except ValueError:
             start_date = None
+        # A sub-bug fixed after the start date resets the counter: move the
+        # start date to that fix, so the form shows the same number as the
+        # screen (kept on scheduled refreshes).
+        if start_date and last_fix and fixed_at.date() > start_date:
+            start_date = fixed_at.date()
+            settings["startDate"] = start_date.isoformat()
+            settings["startDateAuto"] = "true"
+            logger.info(f"Start date moved to {settings['startDate']} by {last_fix['id']}")
         if start_date and start_date <= today:
             start_days = (today - start_date).days
             if day_count is None or start_days < day_count:
