@@ -1,0 +1,6 @@
+{
+  "display_name": "Days Without Bugs",
+  "id": "days_without_bugs",
+  "class": "DaysWithoutBugs",
+  "repository": "https://github.com/pushax/inkypi-days-without-bugs"
+}

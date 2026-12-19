@@ -1,0 +1,23 @@
+{% extends "plugin.html" %}
+
+{% block content %}
+
+<div class="dwb-container" lang="{{ lang }}">
+    {% if minimal %}
+    <div class="dwb-wrapper dwb-minimal">
+        <div class="day_count{% if zero_red %} zero{% endif %}">{{ day_count }}</div>
+        <div class="label">{{ label }}</div>
+    </div>
+    {% else %}
+    <div class="dwb-wrapper">
+        {% if title %}<h1 class="title">{{ title }}</h1>{% endif %}
+        {% if subtitle %}<p class="subtitle">{{ subtitle }}</p>{% endif %}
+        <div class="day_count{% if zero_red %} zero{% endif %}">{{ day_count }}</div>
+        <div class="label">{{ label }}</div>
+        {% if last_bug %}<p class="last_bug">{{ last_bug }}</p>{% endif %}
+        {% if record %}<p class="record">{{ record }}</p>{% endif %}
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

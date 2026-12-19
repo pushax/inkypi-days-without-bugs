@@ -1,0 +1,58 @@
+.dwb-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Jost", "Noto Sans", "DejaVu Sans", "Liberation Sans", sans-serif;
+  height: 100%;
+  width: 100%;
+}
+.dwb-wrapper {
+  width: 90%;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+.title {
+  font-size: min(10dvw, 10dvh);
+  font-weight: bold;
+  letter-spacing: .3px;
+  line-height: 1.05;
+  margin: 0 0 1dvh;
+}
+.subtitle {
+  margin: 0 0 3dvh;
+  font-size: min(5dvw, 5dvh);
+}
+.day_count {
+  line-height: 1;
+  font-size: min(32dvh, 32dvw);
+}
+.label {
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-size: min(7dvh, 7dvw);
+}
+.last_bug {
+  margin: 3dvh 0 0;
+  font-size: min(4.5dvw, 4.5dvh);
+}
+.record {
+  margin: 1dvh 0 0;
+  font-size: min(4dvw, 4dvh);
+  opacity: .8;
+}
+.dwb-minimal .day_count {
+  font-size: min(55dvh, 45dvw);
+}
+.dwb-minimal .label {
+  font-size: min(9dvh, 7dvw);
+  margin-top: 2dvh;
+}
+/* Jost has no Greek: use one system font for the whole screen */
+.dwb-container:lang(el) {
+  font-family: "Noto Sans", "DejaVu Sans", "Liberation Sans", sans-serif;
+}
+/* Pure red so three-colour (black/white/red) panels use their red ink */
+.day_count.zero {
+  color: #ff0000;
+}

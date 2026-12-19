@@ -1,0 +1,208 @@
+<style>
+    .dwb-hint { display: block; white-space: normal; font-weight: normal; opacity: .75; font-size: .9em; margin: 2px 0 8px; }
+</style>
+<div class="form-group">
+    <div class="collapsible">
+        <button type="button" class="collapsible-header" onclick="toggleCollapsible(this)">
+            Tracker <span class="collapsible-icon">▲</span>
+        </button>
+        <div class="collapsible-content" style="display: block;">
+            <div class="form-group">
+                <label for="tracker" class="form-label">Tracker</label>
+                <select id="tracker" name="tracker" class="form-input" onchange="dwbUpdateTracker()">
+                    <option value="youtrack">YouTrack</option>
+                    <option value="jira">Jira</option>
+                </select>
+            </div>
+            <div class="form-group dwb-youtrack">
+                <label for="youtrackUrl" class="form-label">YouTrack URL</label>
+                <input type="url" id="youtrackUrl" name="youtrackUrl" placeholder="https://yourcompany.youtrack.cloud" class="form-input">
+            </div>
+            <div class="form-group dwb-jira">
+                <label for="jiraUrl" class="form-label">Jira URL</label>
+                <input type="url" id="jiraUrl" name="jiraUrl" placeholder="https://yourcompany.atlassian.net" class="form-input">
+                <select id="jiraDeployment" name="jiraDeployment" class="form-input">
+                    <option value="cloud">Jira Cloud (JIRA_EMAIL + JIRA_TOKEN)</option>
+                    <option value="server">Jira Server / Data Center (JIRA_TOKEN = personal access token)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="developer" class="form-label">Developer login (Jira Cloud: account ID)</label>
+                <input type="text" id="developer" name="developer" placeholder="john.doe" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label for="extraQuery" class="form-label">Extra query (optional)</label>
+                <input type="text" id="extraQuery" name="extraQuery" placeholder="project: ABC (Jira: JQL, e.g. project = ABC)" class="form-input">
+            </div>
+            <p class="form-label dwb-hint">The token is read from the .env file: <code>YOUTRACK_TOKEN</code>, or <code>JIRA_TOKEN</code> (+ <code>JIRA_EMAIL</code> for Jira Cloud).</p>
+        </div>
+    </div>
+    <div class="collapsible">
+        <button type="button" class="collapsible-header" onclick="toggleCollapsible(this)">
+            Issue matching (advanced) <span class="collapsible-icon">▼</span>
+        </button>
+        <div class="collapsible-content" style="display: none;">
+            <p class="form-label dwb-hint">Defaults fit most setups. Comma-separate several values.</p>
+            <div class="form-group">
+                <label for="developerField" class="form-label">Developer field</label>
+                <input type="text" id="developerField" name="developerField" placeholder="Developer" class="form-input">
+            </div>
+            <div class="form-group dwb-youtrack">
+                <label for="linkTypes" class="form-label">Sub-bug link types</label>
+                <input type="text" id="linkTypes" name="linkTypes" placeholder="Subtask" class="form-input">
+            </div>
+            <div class="form-group">
+                <label for="bugTypes" class="form-label">Type field / bug types</label>
+                <input type="text" id="typeField" name="typeField" placeholder="Type" class="form-input dwb-youtrack">
+                <input type="text" id="bugTypes" name="bugTypes" placeholder="Bug" class="form-input">
+            </div>
+            <div class="form-group">
+                <label for="fixedStates" class="form-label">State field / fixed states</label>
+                <input type="text" id="stateField" name="stateField" placeholder="State" class="form-input dwb-youtrack">
+                <input type="text" id="fixedStates" name="fixedStates" placeholder="Fixed" class="form-input">
+            </div>
+            <p class="form-label dwb-hint">Issues whose developer field matches the login are listed; their sub-bugs of these types that reached a fixed state reset the counter. In Jira, sub-bugs are sub-tasks.</p>
+        </div>
+    </div>
+    <div class="collapsible">
+        <button type="button" class="collapsible-header" onclick="toggleCollapsible(this)">
+            Counter <span class="collapsible-icon">▲</span>
+        </button>
+        <div class="collapsible-content" style="display: block;">
+            <div class="form-group">
+                <label for="initialDays" class="form-label">Days without bugs so far</label>
+                <input type="number" id="initialDays" min="0" placeholder="100" class="form-input">
+                <input type="date" id="startDate" name="startDate" class="form-input">
+            </div>
+            <p class="form-label dwb-hint">Stored as a "no bugs since" date, so the counter keeps growing; a newer fixed bug resets it. Leave empty to fill it from the tracker on the first check.</p>
+            <div class="form-group">
+                <label for="showRecord" class="form-label">Show record streak</label>
+                <select id="showRecord" name="showRecord" class="form-input">
+                    <option value="false">No</option>
+                    <option value="true">Yes</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="zeroColor" class="form-label">Colour of 0 (for black/white/red displays)</label>
+                <select id="zeroColor" name="zeroColor" class="form-input">
+                    <option value="red">Red</option>
+                    <option value="text">Same as text</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="collapsible">
+        <button type="button" class="collapsible-header" onclick="toggleCollapsible(this)">
+            Display <span class="collapsible-icon">▲</span>
+        </button>
+        <div class="collapsible-content" style="display: block;">
+            <div class="form-group">
+                <label for="displayMode" class="form-label">Display mode</label>
+                <select id="displayMode" name="displayMode" class="form-input">
+                    <option value="full">Full</option>
+                    <option value="minimal">Minimal (number and label only)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="language" class="form-label">Text language</label>
+                <select id="language" name="language" class="form-input">
+                    <option value="en">English</option>
+                    <option value="ru">Русский</option>
+                    <option value="el">Ελληνικά</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="title" class="form-label">Title (optional)</label>
+                <input type="text" id="title" name="title" placeholder="Team Backend" class="form-input">
+            </div>
+            <div class="form-group">
+                <label for="subtitle" class="form-label">Subtitle (optional)</label>
+                <input type="text" id="subtitle" name="subtitle" placeholder="" class="form-input">
+            </div>
+            <div class="form-group">
+                <label for="showLastBug" class="form-label">Show last fixed bug</label>
+                <select id="showLastBug" name="showLastBug" class="form-input">
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="collapsible">
+        <button type="button" class="collapsible-header" onclick="toggleCollapsible(this)">
+            Custom texts <span class="collapsible-icon">▼</span>
+        </button>
+        <div class="collapsible-content" style="display: none;">
+            <p class="form-label dwb-hint">Empty fields use the defaults of the chosen language.</p>
+            <div class="form-group">
+                <label for="labelText" class="form-label">Label under the number</label>
+                <input type="text" id="labelText" name="labelText" placeholder="day without bugs | days without bugs" class="form-input">
+            </div>
+            <p class="form-label dwb-hint">One text, or forms separated by "|" so the word agrees with the number: 2 forms (one | many) or 3 forms (1 | 2-4 | 5+, Russian).</p>
+            <div class="form-group">
+                <label for="lastBugText" class="form-label">Last bug line ({id} {date} {summary})</label>
+                <input type="text" id="lastBugText" name="lastBugText" placeholder="Last: {id} · {date}" class="form-input">
+            </div>
+            <div class="form-group">
+                <label for="noBugsText" class="form-label">Text when no fixed bugs</label>
+                <input type="text" id="noBugsText" name="noBugsText" placeholder="No fixed bugs yet" class="form-input">
+            </div>
+            <div class="form-group">
+                <label for="recordText" class="form-label">Record line ({days} or {n})</label>
+                <input type="text" id="recordText" name="recordText" placeholder="Record: {days}" class="form-input">
+            </div>
+        </div>
+    </div>
+    <input type="hidden" id="bestStreak" name="bestStreak">
+</div>
+
+<script>
+    function dwbUpdateTracker() {
+        const jira = document.getElementById('tracker').value === 'jira';
+        document.querySelectorAll('.dwb-jira').forEach(el => el.style.display = jira ? '' : 'none');
+        document.querySelectorAll('.dwb-youtrack').forEach(el => el.style.display = jira ? 'none' : '');
+        document.getElementById('jiraUrl').required = jira;
+        document.getElementById('youtrackUrl').required = !jira;
+    }
+    function dwbToday() {
+        const d = new Date();
+        return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    }
+    function dwbDaysToDate() {
+        const n = parseInt(document.getElementById('initialDays').value, 10);
+        if (isNaN(n) || n < 0) { document.getElementById('startDate').value = ''; return; }
+        const d = dwbToday();
+        d.setDate(d.getDate() - n);
+        const pad = x => String(x).padStart(2, '0');
+        document.getElementById('startDate').value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+    function dwbDateToDays() {
+        const v = document.getElementById('startDate').value;
+        if (!v) { document.getElementById('initialDays').value = ''; return; }
+        const [y, m, day] = v.split('-').map(Number);
+        const diff = Math.round((dwbToday() - new Date(y, m - 1, day)) / 86400000);
+        document.getElementById('initialDays').value = diff >= 0 ? diff : '';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('initialDays').addEventListener('input', dwbDaysToDate);
+        document.getElementById('startDate').addEventListener('change', dwbDateToDays);
+        if (loadPluginSettings) {
+            const textFields = ['youtrackUrl', 'jiraUrl', 'developer', 'developerField', 'extraQuery', 'linkTypes',
+                'typeField', 'bugTypes', 'stateField', 'fixedStates', 'title', 'subtitle', 'labelText', 'lastBugText', 'noBugsText', 'recordText', 'bestStreak'];
+            textFields.forEach(id => {
+                document.getElementById(id).value = pluginSettings[id] || '';
+            });
+            document.getElementById('tracker').value = pluginSettings.tracker || 'youtrack';
+            document.getElementById('jiraDeployment').value = pluginSettings.jiraDeployment || 'cloud';
+            document.getElementById('startDate').value = pluginSettings.startDate || '';
+            dwbDateToDays();
+            document.getElementById('displayMode').value = pluginSettings.displayMode || 'full';
+            document.getElementById('zeroColor').value = pluginSettings.zeroColor || 'red';
+            document.getElementById('language').value = pluginSettings.language || 'en';
+            document.getElementById('showLastBug').value = pluginSettings.showLastBug || 'true';
+            document.getElementById('showRecord').value = pluginSettings.showRecord || 'false';
+        }
+        dwbUpdateTracker();
+    });
+</script>
